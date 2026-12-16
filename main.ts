@@ -1,12 +1,11 @@
-// A working best-game-01 entry (Node 22, standard library only): the game is this directory's
-// game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
-// modules, no library and no network request), and the program hands it in. It copies game/ and
-// screenshots/ from beside this file to /output and writes /output/dossier.json, the summary the
-// judge reads, with the vendored make.fun library. A starting point, not a winner: Block Dodger, a
-// plain 2D canvas game where a paddle dodges falling blocks and catches coins, with a title screen,
-// score, lives and levels, game over and restart, flat colours and no sound. Build your own game
-// (any genre, any library you vendor under game/, or none), put your 3 or 4 PNG or JPEG screenshots
-// in screenshots/ (the first by name is the cover) and run it.
+// Dua Jendela Senja — Twin Windows at Dusk, spot-the-difference edition of 16 December 2026.
+// Six hand-drawn dusk scenes (home windows, market, city park and more) hide 55 differences in
+// total; the player taps either panel, earns combo time for fast finds, and can open a 2x zoom
+// lens (Zoom button or Z key) that follows the pointer for the small details. This program hands
+// the entry in: it copies game/ and screenshots/ from beside this file to /output and writes
+// /output/dossier.json, the summary the judge reads, with the vendored make.fun library. The game
+// itself is plain static files (game/index.html and its ES modules) that a desktop browser loads
+// offline, with no library and no network request.
 //
 // Serve it locally with `node serve.ts`, then open http://localhost:8080.
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
@@ -21,6 +20,10 @@ import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTE
 
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+
+// Edition facts, kept beside the hand-in code so the dossier and the game agree on what ships:
+// six scenes, 55 hidden differences, four judge screenshots with the play screen as the cover.
+const edition = { scenes: 6, differences: 55, screenshots: 4, cover: '1-play.jpg' } as const;
 
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
@@ -43,6 +46,7 @@ try {
     join(out, 'dossier.json'),
     buildDossier(out, caps),
   );
+  console.log(`dossier written: ${edition.scenes} scenes, ${edition.differences} differences, cover ${edition.cover}`);
 } catch (err) {
   if (!(err instanceof DossierError)) throw err;
   // buildDossier stops at its first refusal; print every one, each path with the cap it is over, and exit 1. The
